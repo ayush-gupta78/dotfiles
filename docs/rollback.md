@@ -73,3 +73,35 @@ mv -n -- "$D/lazy" "$D/site" "$D/ryoku-tools" "$C/lazy-lock.json" "$C/lua/plugin
 ```
 
 For Fastfetch or editor changes, see the per-file private manifests before touching data. Rollback will not delete any asset, user configuration, or plugin checkout.
+
+
+## Roll back automatic rotation only
+
+Stop opening new Kitty windows while rolling back, and use an existing shell. This restores the previous selector and preserves the original ten GIFs. The manifest check aborts if any deployed file has changed. New assets/functions are moved aside, not deleted; the optional runtime preferences can remain, unused by the old selector.
+
+```sh
+ROTATION_BACKUP=/home/chaos/.local/state/ryoku-dotfiles/backups/20261213T121322Z-rotation-7aak64eb
+export ROTATION_BACKUP
+/usr/bin/python3 - <<'PY'
+import hashlib, json, os, pathlib, subprocess
+b=pathlib.Path(os.environ['ROTATION_BACKUP']); m=json.loads((b/'manifest.json').read_text())
+digest=lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+for e in m['entries'].values():
+    p=pathlib.Path(e['path'])
+    if p.is_symlink() or not p.is_file() or digest(p)!=e['new_sha256']:
+        raise SystemExit('Changed since deployment: '+str(p))
+    if e['existed'] and digest(pathlib.Path(e['backup']))!=e['prior_sha256']:
+        raise SystemExit('Backup integrity mismatch: '+str(p))
+rollback=b/'rollback-current'; rollback.mkdir(mode=0o700)
+for key,e in m['entries'].items():
+    p=pathlib.Path(e['path']); dest=rollback/key; dest.parent.mkdir(parents=True,exist_ok=True)
+    p.rename(dest)
+    if e['existed']:
+        subprocess.run(['cp','-a','--',e['backup'],str(p)],check=True)
+for name in reversed(m['created_dirs']):
+    p=pathlib.Path(name)
+    if p.is_dir() and not any(p.iterdir()): p.rmdir()
+PY
+```
+
+After that, open a new Kitty. To undo only a favorite selection, use `ff-mode auto` instead of rolling back files.
