@@ -27,3 +27,5 @@ All seven requested repository HEADs were checked and matched the inspected revi
 ## Fastfetch rotation and artwork
 
 The offline selector is local glue, not copied from any dotfiles repository. It uses Linux advisory file locking and the existing Ryoku wrapper’s Fastfetch logo flags; Kitty’s [graphics protocol](https://sw.kovidgoyal.net/kitty/graphics-protocol/) handles rendering. See `assets/README.md` and the manifest for each artist, original media URL, license, credits, and hash. Files were kept byte-for-byte; no franchise asset was adopted.
+
+The active private assets were supplied in the user’s Downloads folder. Original artist and redistribution rights were not verified; no imported media or identifying inventory was committed. The live manifest records hashes and that provenance status.

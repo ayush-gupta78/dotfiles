@@ -8,3 +8,7 @@ backups/
 .cache/
 __pycache__/
 credentials*
+
+/assets/fastfetch/personal/
+/configs/fastfetch/gifs/
+/configs/fastfetch/active-gif

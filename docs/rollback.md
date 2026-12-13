@@ -105,3 +105,11 @@ PY
 ```
 
 After that, open a new Kitty. To undo only a favorite selection, use `ff-mode auto` instead of rolling back files.
+
+## Personal GIF import
+
+Use the following in an existing shell; close other new Kitty sessions first. Add `--check` to preview without moving files. The script verifies the backup and refuses occupied Downloads destinations or edited active contents. It returns the imported files to their original paths and restores the old collection and state. Open a new Kitty session after rollback.
+
+    /usr/bin/python3 ~/my-ryoku-dotfiles/scripts/rollback-fastfetch-import.py ~/.local/state/ryoku-dotfiles/backups/20261213T164528Z-import-8tggdz57
+
+Reverting the repository commit alone does not restore live files.

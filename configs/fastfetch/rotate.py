@@ -50,6 +50,7 @@ class Library:
     def __init__(self, root):
         self.root = root.resolve()
         self.entries = json.loads((root/'gif-library.json').read_text())
+        self.personal = bool(self.entries) and all(x.get('local_only') is True for x in self.entries.values())
 
     def path(self, name):
         if name not in self.entries or not PATTERN.fullmatch(name):
@@ -57,8 +58,8 @@ class Library:
         path = self.root/self.entries[name]['path']
         # Only manifest names and their exact, real files are eligible.
         try:
-            if path.name == name+'.gif' and path.resolve() == path and path.is_relative_to(self.root):
-                if path.is_file() and 0 < path.stat().st_size <= LIMIT:
+            if path.suffix.lower() == '.gif' and (self.personal or path.name == name+'.gif') and path.resolve() == path and path.is_relative_to(self.root):
+                if path.is_file() and (0 < path.stat().st_size == self.entries[name].get('bytes') if self.personal else 0 < path.stat().st_size <= LIMIT):
                     return path
         except OSError:
             pass
@@ -145,6 +146,8 @@ def main(root, command, *args):
     value = args[0] if args else None
     if command == 'list':
         category = value or 'all'
+        if library.personal and category != 'all':
+            raise ValueError('The personal GIF library is unfiltered; use ff-list.')
         if category not in GROUPS:
             raise ValueError('Unknown category; use all, cool, funny or existing.')
         for name in library.names(category):
@@ -160,6 +163,10 @@ def main(root, command, *args):
     with (directory/'rotation.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         state = load_state(path, library.root)
+        if library.personal:
+            state['category'] = 'all'
+            if state['mode'] == 'fixed' and not library.verified(state['fixed']):
+                state.update(mode='random', fixed='', bags={})
         if command == 'next':
             if not (pick := select(library, state)):
                 return 1
@@ -185,6 +192,8 @@ def main(root, command, *args):
             if mode != state['mode']:
                 state.update(mode=mode, bags={})
         elif command == 'category':
+            if library.personal and value != 'all':
+                raise ValueError('The personal GIF library is unfiltered; use ff-category all.')
             if value not in GROUPS or not any(library.verified(n) for n in library.names(value)):
                 raise ValueError('Unknown or empty category; use all, cool, funny or existing.')
             if value != state['category']:

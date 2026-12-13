@@ -16,3 +16,5 @@ Runtime mode and queue (not tracked) | `${XDG_STATE_HOME:-$HOME/.local/state}/ry
 Native dock setting (no store tracked) | `/home/chaos/.config/ryoku/shell.json` | QS Bar Settings > Dock off, or `ryoku-shell dock hide`. Do not edit or restore the entire store over other choices.
 
 The original Ryoku Fastfetch profile and image, Ryoku Neovim seed, and compositor config remain in place. No package installs, unit changes, login/boot changes, or new global Git settings.
+
+The licensed examples above are archived in Git, not active here. Do not deploy them over `~/.config/fastfetch/gifs/`. The current private library and manifest must stay outside Git. See `docs/fastfetch-personal.md`.
