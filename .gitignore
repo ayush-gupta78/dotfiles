@@ -1,0 +1,10 @@
+backups/
+*.swp
+*.bak
+*.tmp
+.env
+.env.*
+.ssh/
+.cache/
+__pycache__/
+credentials*

@@ -1,0 +1,5 @@
+# Fastfetch artwork
+
+No custom image or GIF is deployed or redistributed. The exact `ascii-magic-2.gif` was not present at the pinned source, on the verified default branch, in the GitHub path history queried, or in published releases. The ten tracked filenames are `1.gif`, `13.gif`, `2.gif`, `2340.gif`, `3.gif`, `4.gif`, `Happy Lesscketch Sticker.gif`, `luffy-gear-5-luffy.gif`, `luffy.gif`, and `one-piece-zoro.gif`; three names share one blob. They are alternate images, several depicting recognizable third-party artwork; individual authorship and reuse rights were not established. A staged-only test of `1.gif` proved that the current Kitty and Fastfetch can animate a known input; it is not the deployed logo or the missing original.
+
+If you obtain the original from its author with suitable permissions, verify it and use its actual path with `logo.type=kitty-icat`, `width=20`, `height=20` in a test copy. The deployed configuration uses Fastfetch's built-in `CachyOS_small` logo and does not animate.
