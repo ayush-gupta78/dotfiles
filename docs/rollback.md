@@ -9,7 +9,7 @@ check() { jq -r --arg p "$1" '.entries[$p] | "\(.expected_sha256)  \(.path)"' "$
 
 - All Kitty additions in this change, preserving prior margin: `check kitty/user.conf && cp -a -- "$B/home/chaos/.config/kitty/user.conf" "$HOME/.config/kitty/user.conf"`. To undo just D2 or T2, remove the corresponding `background_opacity 0.94` or `scrollback_lines 10000` line after checking. For only T1 remove the four `kitty_mod+alt` mappings listed in the repo config. Do not touch the base Kitty config. Open a new terminal.
 - Only F1: remove the three `abbr --add` lines from `~/.config/fish/user.fish` after checking its hash. Do not change `ff`.
-- Only Fastfetch integration: after checks, set the alias line back to `alias ff 'fastfetch'`, retaining the three abbreviations. Move the project-created files out with `check fish/functions/ryoku-fastfetch.fish && mv -n -- "$HOME/.config/fish/functions/ryoku-fastfetch.fish" "$B/rollback/ryoku-fastfetch.fish"` and `check fastfetch/langersword.jsonc && mv -n -- "$HOME/.config/fastfetch/langersword.jsonc" "$B/rollback/langersword.jsonc"`. If the project-created `fish/functions` directory is empty, `rmdir -- "$HOME/.config/fish/functions"` removes only that empty directory. For undoing both F1 and the alias in one step: `check fish/user.fish && cp -a -- "$B/home/chaos/.config/fish/user.fish" "$HOME/.config/fish/user.fish"`. Open a new Fish session.
+- Fastfetch is now handled by the dedicated section below; do not use the legacy initial-deployment manifest to overwrite the newer Fish files.
 - Dock: `ryoku-shell dock show && ryoku-shell dock list --json`. Defaults materialized by the daemon may remain explicit; do not reset the full store.
 - Undo touchpad reversal without bringing back the unwanted HyperX rule:
 
@@ -45,6 +45,31 @@ check fish/user.fish && sed -i \
   -e '/^[[:space:]]*abbr --add gds -- git diff --staged$/d' \
   -e '/^[[:space:]]*abbr --add lg -- lazygit$/d' \
   "$HOME/.config/fish/user.fish"
-# Fastfetch only: keep the Git abbreviations. Run the two guarded moves above afterward.
-check fish/user.fish && sed -i "/^[[:space:]]*alias ff .*langersword\.jsonc.*$/c\    alias ff 'fastfetch'" "$HOME/.config/fish/user.fish"
 ```
+
+## GIF integration and Neovim repair (latest rollout)
+
+Fastfetch backup: `/home/chaos/.local/state/ryoku-dotfiles/backups/20261213T113713Z-fetch-71i5kfy5`. Original Ryoku profile/PNG were not modified; the manifest also protects the pre-update Fish files and old profile. To disable the GIF while keeping the original Ryoku banner and `ff`, move only the autoload selector out of Fish's function search path. The `ff` alias then calls the system wrapper directly:
+
+```sh
+F=/home/chaos/.local/state/ryoku-dotfiles/backups/20261213T113713Z-fetch-71i5kfy5
+fn=fish/functions/ryoku-fastfetch.fish
+jq -r --arg p "$fn" '.entries[$p] | "\(.after_sha256)  \(.path)"' "$F/manifest.json" | sha256sum -c - &&
+  mv -n -- "$HOME/.config/$fn" "$F/gif-selector.disabled.fish"
+```
+
+Open a new Kitty session. To revert completely to the previous static LangerSword layout, after checking the affected hashes, restore `home/chaos/.config/fish/user.fish`, `home/chaos/.config/fish/functions/ryoku-fastfetch.fish`, and `home/chaos/.config/fastfetch/langersword.jsonc` from `$F` to their matching home paths with `cp -a`. Move the two new autoload functions and the project-created GIF directory to a new private backup location if you no longer want them. Never replace the original `fastfetch/config.jsonc`.
+
+Neovim backup: `/home/chaos/.local/state/ryoku-dotfiles/backups/20261213T114811Z-nvim-uze8sag6`. Close Neovim before rollback. The following moves aside only the directories/config files introduced or replaced by the repair, then restores the original incomplete checkout. Review any changes since deployment first; plugin data can contain intentionally updated revisions. The rest of your Neovim config, state, and any new projects remain in place.
+
+```sh
+N=/home/chaos/.local/state/ryoku-dotfiles/backups/20261213T114811Z-nvim-uze8sag6
+D="$HOME/.local/share/nvim"
+C="$HOME/.config/nvim"
+jq -r '.new_config_sha256 | to_entries[] | "\(.value)  \(.key)"' "$N/manifest.json" | sha256sum -c - || exit 1
+mkdir -m 700 -- "$N/rollback-current" || exit 1
+mv -n -- "$D/lazy" "$D/site" "$D/ryoku-tools" "$C/lazy-lock.json" "$C/lua/plugins/90-dev-extras.lua" "$N/rollback-current/" &&
+  mv -n -- "$N/lazy-before" "$D/lazy"
+```
+
+For Fastfetch or editor changes, see the per-file private manifests before touching data. Rollback will not delete any asset, user configuration, or plugin checkout.

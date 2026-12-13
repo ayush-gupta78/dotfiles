@@ -1,5 +1,5 @@
 if status is-interactive
-    alias ff 'fastfetch --config "$__fish_config_dir/../fastfetch/langersword.jsonc"'
+    alias ff 'ryoku-fastfetch'
     abbr --add gss -- git status --short --branch
     abbr --add gds -- git diff --staged
     abbr --add lg -- lazygit
