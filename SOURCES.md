@@ -7,7 +7,7 @@
 - caioax, https://github.com/caioax/lyne-dots, `7190dbc7045d6b14da4e8fbfe1a2f697967e8dfb`, `tmux/.tmux.conf`, GPLv3 license text. Reference for same-directory splits only; no code copied. Approved Kitty actions use the installed native `launch`, `goto_layout`, and `--cwd=current` options, not tmux or TPM.
 - yugaaank, https://github.com/yugaaank/dotfiles, `d28208fdd520ca64fd357842b99bee598500263d`, `zsh/.config/zsh/user.zsh`: reference for a short Git status command only. No repo-wide license found, so no file or code copied. `gss`, `gds`, and `lg` are the previously approved native Fish abbreviations, not a Zsh import.
 - Ryoku maintainers, https://github.com/Ryoku-dev/ryoku, installed revision `0bf11741b22f69f22ad2733025671c7d0a5e1a47`, GPLv3 license text: `ryoku/shell/ipc/bar.go` is the native dock reference. No Ryoku source copied into this repository.
-- Hyprland maintainers, https://github.com/hyprwm/Hyprland, tag `v0.57.2`: `src/config/lua/bindings/LuaBindingsConfigRules.cpp` and `src/managers/input/InputManager.cpp` verified `hl.device` and libinput use. The single-device rule is a local setting, not copied source code.
+- Hyprland maintainers, https://github.com/hyprwm/Hyprland, tag `v0.57.2`: `src/config/lua/bindings/LuaBindingsConfigRules.cpp` and `src/managers/input/InputManager.cpp` document the Lua configuration and separate mouse/touchpad libinput paths. The touchpad setting is a local override, not copied source code.
 
 ## Inspected but excluded
 

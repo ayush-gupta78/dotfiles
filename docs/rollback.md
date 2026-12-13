@@ -11,7 +11,16 @@ check() { jq -r --arg p "$1" '.entries[$p] | "\(.expected_sha256)  \(.path)"' "$
 - Only F1: remove the three `abbr --add` lines from `~/.config/fish/user.fish` after checking its hash. Do not change `ff`.
 - Only Fastfetch integration: after checks, set the alias line back to `alias ff 'fastfetch'`, retaining the three abbreviations. Move the project-created files out with `check fish/functions/ryoku-fastfetch.fish && mv -n -- "$HOME/.config/fish/functions/ryoku-fastfetch.fish" "$B/rollback/ryoku-fastfetch.fish"` and `check fastfetch/langersword.jsonc && mv -n -- "$HOME/.config/fastfetch/langersword.jsonc" "$B/rollback/langersword.jsonc"`. If the project-created `fish/functions` directory is empty, `rmdir -- "$HOME/.config/fish/functions"` removes only that empty directory. For undoing both F1 and the alias in one step: `check fish/user.fish && cp -a -- "$B/home/chaos/.config/fish/user.fish" "$HOME/.config/fish/user.fish"`. Open a new Fish session.
 - Dock: `ryoku-shell dock show && ryoku-shell dock list --json`. Defaults materialized by the daemon may remain explicit; do not reset the full store.
-- Mouse: `check hypr/user.lua && cp -a -- "$B/home/chaos/.config/hypr/user.lua" "$HOME/.config/hypr/user.lua" && ryoku wm act config.reload && hyprctl configerrors`.
+- Undo touchpad reversal without bringing back the unwanted HyperX rule:
+
+```sh
+T=/home/chaos/.local/state/ryoku-dotfiles/backups/20261213T111925Z-touchpad-h2qe5bwg
+jq -r '"\(.after_sha256)  \(.target)"' "$T/manifest.json" | sha256sum -c - &&
+  cp -a -- "$B/home/chaos/.config/hypr/user.lua" "$HOME/.config/hypr/user.lua" &&
+  ryoku wm act config.reload && hyprctl configerrors
+```
+
+The immediate pre-correction copy in `$T` contains the old HyperX rule; use the original `$B` copy above to turn off the touchpad change and keep the mouse restored. The hash guard refuses to overwrite later edits.
 - Repository only: after verifying there are no new files/commits you want to keep, `mv -n -- "$HOME/my-ryoku-dotfiles" "$B/rollback/my-ryoku-dotfiles"`. This does not affect the deployed files. Neovim had no live change to roll back.
 
 ## Exact one-component commands
