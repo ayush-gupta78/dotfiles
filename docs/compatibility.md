@@ -1,0 +1,13 @@
+# Compatibility and verification
+
+Kitty loaded margin 14, opacity 0.94 and 10,000 scrollback lines without parser errors. Font, palette, shell choice, cursor and existing shortcuts remained inherited. Injected the four real chords only into a private smoke window; the private Kitty socket confirmed Splits, two panes, a second tab and matching cwd. The live config does not enable remote control. The 10,000 setting was parsed, not filled with a 10,000-line empirical workload.
+
+A fresh Kitty PTY printed one original Ryoku banner and showed seven distinct image-region captures. The original profile and samurai PNG are byte-for-byte unchanged; Fish passes only logo flags through the Ryoku wrapper. A non-Kitty TTY uses static CachyOS ASCII and keeps the same Ryoku text. See `assets/README.md` for the source/rights ledger and timings.
+
+The dock flag is false and the `ryoku-dock` layer is absent. Already mapped Kitty and Firefox clients stayed mapped during the operation. The daemon normalized three missing fields to their defaults: edgeGap=0, revealOnEmpty=true, windowPreviews=true. The shell was not restarted. Launcher layer appeared and disappeared in an open/close smoke test. Hyprland reported no config errors; Ryoku Shell, Ryogami and idle services were active; wallpaper-following theme and palette inputs were unchanged. No reboot or wallpaper switch was performed.
+
+Scrolling correction: Hyprland lists `syna32e2:00-06cb:cee7-touchpad` in its mouse array; udev identifies it as the touchpad, distinct from the companion Mouse interface. Removed the prior `hp--inc-hyperx-pulsefire-core` override: the mouse again inherits `input:natural_scroll = false`. The live `input:touchpad:natural_scroll` changed from false to true. The config reloaded without errors; acceleration profile, sensitivity, tapping, clickfinger behavior, and reported scroll factors were unchanged. Physical wheel and two-finger gestures were not tested.
+
+Neovim 0.13 ran the preserved Ryoku config after the plugin manager was repaired in isolation. The Lazy UI and Ryoku dashboard rendered in Kitty, and the Normal highlight matched the wallpaper palette. Fresh live LSP tests attached Pyright/Ruff, clangd, and Rust Analyzer without duplicate clients. See `docs/development.md` for verification and health limitations.
+
+Automatic rotation was separately verified in new Kitty windows and on successive manual `ff` calls. An isolated 50-selection trial covered all 23 entries, retained the 60/40 display ratio, and had no adjacent repeats. Non-Kitty static fallback does not touch rotation state. See `fastfetch-rotation.md`.

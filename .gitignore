@@ -1,0 +1,14 @@
+backups/
+*.swp
+*.bak
+*.tmp
+.env
+.env.*
+.ssh/
+.cache/
+__pycache__/
+credentials*
+
+/assets/fastfetch/personal/
+/configs/fastfetch/gifs/
+/configs/fastfetch/active-gif

@@ -1,0 +1,19 @@
+{
+  "barStyle": "orpheus",
+  "orpheus": {
+    "span": "islands",
+    "form": "square",
+    "opacity": 0.9115833333333342,
+    "scale": 0.9455000000000005,
+    "layout": {
+      "left": ["logo", "workspaces", "notifications", "sysmon"],
+      "center": ["voice"],
+      "right": ["media", "tray", "controls", "keyboard", "battery"]
+    }
+  },
+  "windowBorders": {
+    "borderFollowsPalette": true,
+    "activeBorder": "#e8e7df",
+    "inactiveBorder": "#46433f"
+  }
+}
