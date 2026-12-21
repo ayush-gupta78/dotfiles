@@ -13,6 +13,7 @@ Runtime mode and queue (not tracked) | `${XDG_STATE_HOME:-$HOME/.local/state}/ry
 `configs/nvim/lazy-lock.json` | `/home/chaos/.config/nvim/lazy-lock.json` | Deploy after verifying the exact manager and plugin revisions.
 `configs/nvim/lua/plugins/90-dev-extras.lua` | `/home/chaos/.config/nvim/lua/plugins/90-dev-extras.lua` | Add three official language extras, use reviewed binaries under nvim data; leave the rest of the seed alone.
 `configs/hypr/touchpad.lua` | `/home/chaos/.config/hypr/user.lua` | Merge the touchpad-only natural scrolling option. If migrating from the original revision, remove its HyperX-specific override. Leave the other input settings untouched.
+`configs/ryoku/desktop-appearance.json` | Ryoku Settings > Desktop > Bar; Appearance > Window style > Borders | Ryoku 2: select Orpheus, apply the recorded bar layout and preferences, and set the recorded border colours. This is a settings recipe, not a replacement for `shell.json` or `desktop.json`.
 Native dock setting (no store tracked) | `/home/chaos/.config/ryoku/shell.json` | QS Bar Settings > Dock off, or `ryoku-shell dock hide`. Do not edit or restore the entire store over other choices.
 
 The original Ryoku Fastfetch profile and image, Ryoku Neovim seed, and compositor config remain in place. No package installs, unit changes, login/boot changes, or new global Git settings.
